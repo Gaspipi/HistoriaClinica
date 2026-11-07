@@ -66,7 +66,7 @@ namespace HistoriaClinica.Core.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTime>("Fecha")
+                    b.Property<DateTime?>("Fecha")
                         .HasColumnType("TEXT");
 
                     b.Property<int?>("FrecuenciaCardiaca")

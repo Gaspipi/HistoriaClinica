@@ -45,7 +45,7 @@ public sealed class FichaService
             {
                 ficha.Id,
                 ficha.Dni,
-                Fecha = ficha.Fecha.ToString("yyyy-MM-ddTHH:mm:ss"),
+                Fecha = FechaClinica.FormatDateTime(ficha.Fecha),
                 ficha.Cerrada
             });
             if (esNueva)

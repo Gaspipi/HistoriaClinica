@@ -286,21 +286,79 @@ internal sealed class FakeDataMaintenanceService : IDataMaintenanceService
 
     public bool CopiaCreada { get; private set; }
 
-    public string RutaCopia { get; set; } = Path.Combine(Path.GetTempPath(), "Backups", "Historia.db");
+    public string RutaCopia { get; set; } = string.Empty;
 
-    public void AbrirCarpetaDatos() => CarpetaAbierta = true;
+    private Func<string, CancellationToken, Task<string>> _restaurarBackupAsyncDelegate =
+        (backupPath, _) => Task.FromResult(string.Empty);
+
+    private Func<CancellationToken, Task<IReadOnlyList<BackupInfo>>> _listarBackupsAsyncDelegate =
+        _ => Task.FromResult<IReadOnlyList<BackupInfo>>(Array.Empty<BackupInfo>());
 
     public Task<string> CrearCopiaSeguridadAsync(CancellationToken cancellationToken = default)
     {
         CopiaCreada = true;
-        return Task.FromResult(RutaCopia);
+        return Task.FromResult(RutaCopia ?? string.Empty);
     }
 
-    public Task<string> RestaurarBackupAsync(string backupPath, CancellationToken cancellationToken = default) =>
-        Task.FromResult(string.Empty);
+    public Task<string> RestaurarBackupAsync(string backupPath, CancellationToken cancellationToken = default)
+    {
+        CopiaCreada = true;
+        return _restaurarBackupAsyncDelegate(backupPath, cancellationToken);
+    }
 
     public Task<IReadOnlyList<BackupInfo>> ListarBackupsAsync(CancellationToken cancellationToken = default) =>
-        Task.FromResult<IReadOnlyList<BackupInfo>>(Array.Empty<BackupInfo>());
+        _listarBackupsAsyncDelegate(cancellationToken);
+
+    public Func<string, CancellationToken, Task<string>> RestaurarBackupAsyncDelegate
+    {
+        get => _restaurarBackupAsyncDelegate;
+        set => _restaurarBackupAsyncDelegate = value;
+    }
+
+    public Func<CancellationToken, Task<IReadOnlyList<BackupInfo>>> ListarBackupsAsyncDelegate
+    {
+        get => _listarBackupsAsyncDelegate;
+        set => _listarBackupsAsyncDelegate = value;
+    }
+
+    public void AbrirCarpetaDatos() => CarpetaAbierta = true;
+}
+
+internal sealed class FakeUserPreferencesService : IUserPreferencesService
+{
+    public AppTheme Tema { get; set; } = AppTheme.System;
+
+    public AppTextSize TamanoTexto { get; set; } = AppTextSize.Normal;
+
+    public bool Guardado { get; set; }
+
+    public string? UltimoMensajeError { get; set; }
+
+    public bool Guardar(AppTheme tema, AppTextSize tamanoTexto)
+    {
+        UltimoMensajeError = null;
+
+        if (!Enum.IsDefined(tema))
+        {
+            tema = AppTheme.System;
+        }
+
+        if (!Enum.IsDefined(tamanoTexto))
+        {
+            tamanoTexto = AppTextSize.Normal;
+        }
+
+        Guardado = true;
+        Tema = tema;
+        TamanoTexto = tamanoTexto;
+        return true;
+    }
+
+    public void Inicializar()
+    {
+        Tema = AppTheme.System;
+        TamanoTexto = AppTextSize.Normal;
+    }
 }
 
 internal sealed class FakePdfExportService : IPdfExportService

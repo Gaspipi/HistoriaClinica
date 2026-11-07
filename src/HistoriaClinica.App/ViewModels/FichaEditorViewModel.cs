@@ -14,7 +14,7 @@ public partial class FichaEditorViewModel : EditorViewModelBase
     private readonly PlantillaService? _plantillaService;
     private readonly bool _esNuevo;
     private readonly int _id;
-    private readonly DateTime _fecha;
+    private readonly DateTime? _fecha;
     private readonly string _nombrePaciente;
     private readonly Snapshot _original;
 
@@ -39,7 +39,7 @@ public partial class FichaEditorViewModel : EditorViewModelBase
         Motivo = ficha.Motivo;
         Enfermedad = ficha.Enfermedad;
         Indicaciones = ficha.Indicaciones;
-        FechaCreacion = esNuevo ? DateTime.Now : ficha.Fecha;
+        FechaCreacion = esNuevo ? (DateTime?)DateTime.Now : ficha.Fecha;
 
         Cerrada = ficha.Cerrada;
 

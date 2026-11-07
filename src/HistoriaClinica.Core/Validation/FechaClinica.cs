@@ -14,6 +14,8 @@ public static class FechaClinica
 
     public static bool HasValue(DateTime value) => value != default && value.Year > 1;
 
+    public static bool HasValue(DateTime? value) => value.HasValue && HasValue(value.Value);
+
     public static bool HasValue(DateOnly? value) => value.HasValue;
 
     public static bool HasValue(DateOnly value) => value != default;
@@ -29,6 +31,9 @@ public static class FechaClinica
 
     public static string FormatDateTime(DateTime value) =>
         HasValue(value) ? value.ToString(DateTimeFormat, Culture) : string.Empty;
+
+    public static string FormatDateTime(DateTime? value) =>
+        value.HasValue && HasValue(value.Value) ? value.Value.ToString(DateTimeFormat, Culture) : string.Empty;
 
     public static bool TryParseDate(string? value, out DateTime result)
     {

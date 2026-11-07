@@ -31,4 +31,8 @@
     <ProjectReference Include="../../src/HistoriaClinica.App/HistoriaClinica.App.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
 </Project>

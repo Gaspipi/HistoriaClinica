@@ -102,7 +102,7 @@ public sealed class RepositoryTests : IDisposable
 
         Assert.Equal(
             new[] { new DateTime(2026, 3, 1, 9, 0, 0), new DateTime(2026, 2, 1, 9, 0, 0), new DateTime(2026, 1, 1, 9, 0, 0) },
-            fichas.Select(f => f.Fecha));
+            fichas.Select(f => f.Fecha!.Value).ToArray());
     }
 
     [Fact]

@@ -68,12 +68,18 @@ public partial class DataMaintenanceViewModel : ObservableObject
 
     public event EventHandler? CloseRequested;
 
+    public bool CloseRequestedInvoked { get; private set; }
+
     public Task InicializarAsync() => CargarBackupsCommand.ExecuteAsync(null);
 
     public Task CargarAsync() => CargarBackupsCommand.ExecuteAsync(null);
 
     [RelayCommand]
-    private void Cerrar() => CloseRequested?.Invoke(this, EventArgs.Empty);
+    private void Cerrar()
+    {
+        CloseRequested?.Invoke(this, EventArgs.Empty);
+        CloseRequestedInvoked = true;
+    }
 
     private bool PuedeCargar() => !IsBusy;
 

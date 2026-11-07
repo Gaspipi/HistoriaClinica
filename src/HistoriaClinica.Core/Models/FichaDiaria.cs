@@ -19,7 +19,7 @@ public class FichaDiaria
 
     public string Indicaciones { get; set; } = string.Empty;
 
-    public DateTime Fecha { get; set; } = DateTime.Now;
+    public DateTime? Fecha { get; set; } = null;
 
     public bool Cerrada { get; set; } = false;
 

@@ -45,6 +45,8 @@ public partial class PreferencesViewModel : ObservableObject
 
     public event EventHandler? CloseRequested;
 
+    public bool CloseRequestedInvoked { get; private set; }
+
     [ObservableProperty]
     private int _temaSeleccionado;
 
@@ -77,6 +79,7 @@ public partial class PreferencesViewModel : ObservableObject
         }
 
         CloseRequested?.Invoke(this, EventArgs.Empty);
+        CloseRequestedInvoked = true;
     }
 
     [RelayCommand]
@@ -88,5 +91,9 @@ public partial class PreferencesViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void Cancelar() => CloseRequested?.Invoke(this, EventArgs.Empty);
+    private void Cancelar()
+    {
+        CloseRequested?.Invoke(this, EventArgs.Empty);
+        CloseRequestedInvoked = true;
+    }
 }

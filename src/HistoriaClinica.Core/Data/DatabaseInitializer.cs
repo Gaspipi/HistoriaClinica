@@ -2,6 +2,7 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using System.Data;
+using System.Globalization;
 
 namespace HistoriaClinica.Core.Data;
 
@@ -188,7 +189,7 @@ public sealed class DatabaseInitializer
         await using var command = connection.CreateCommand();
         command.CommandText = "PRAGMA user_version;";
         var value = await command.ExecuteScalarAsync(cancellationToken);
-        return Convert.ToInt32(value);
+        return Convert.ToInt32(value, CultureInfo.InvariantCulture);
     }
 
     private static async Task IgualarUserVersionSiMenorAsync(
