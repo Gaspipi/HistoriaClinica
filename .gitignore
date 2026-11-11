@@ -11,6 +11,7 @@ CHECKLIST.md
 *.sln.docstates
 .vscode/
 .opencode/
+.kilo/
 opencode.json
 
 

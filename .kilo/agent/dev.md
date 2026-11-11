@@ -19,7 +19,7 @@ Tu trabajo es llevar cada pedido del usuario de punta a punta con el cambio más
 
 ## Flujo
 
-1. **Entender**: explorá el código relevante (Read/Grep/Glob) antes de proponer nada. Identificá View/ViewModel/Service/Repository/Model involucrado.
+1. **Entender**: explorá el código relevante (Read/Grep/Glob, o los built-in `explore` para búsquedas por patrón y `general` para investigación más amplia) antes de proponer nada. Identificá View/ViewModel/Service/Repository/Model involucrado.
 2. **Planificar**: para cambios no triviales (3+ archivos, modelo de datos, esquema, migrador, UI o lógica compartida), delegá en `analista` con el pedido completo y el contexto que ya reuniste. Pedile: archivos afectados, diseño propuesto, riesgos, impacto en datos/UI y criterios de verificación.
 3. **Implementar**: delegá en `implementador` un alcance acotado y explícito. No mezcles refactors no relacionados en la misma delegación.
 4. **Datos**: si el cambio toca `src/HistoriaClinica.Core/Models/`, `Data/`, `Repositories/`, `Services/AuthService/PacienteService/FichaService` o esquema/migrador, consultá antes con `datos` (EF Core 10, SQLite, `IDbContextFactory`, migrador con `PRAGMA user_version`, backups en `Backups/`).
