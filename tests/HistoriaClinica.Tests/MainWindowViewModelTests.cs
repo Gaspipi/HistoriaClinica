@@ -79,6 +79,35 @@ public sealed class MainWindowViewModelTests
     }
 
     [Fact]
+    public void Busqueda_ModoDni_AcotaElCampoAMaximo8Digitos()
+    {
+        var contexto = CrearViewModel();
+
+        // Por defecto (modo nombre) el campo admite texto libre.
+        Assert.Equal(64, contexto.Vm.MaximoTextoBusqueda);
+
+        // Al escribir solo dígitos entra en modo DNI y el tope baja a 8.
+        contexto.Vm.BusquedaTexto = "12345678";
+        Assert.Equal(8, contexto.Vm.MaximoTextoBusqueda);
+
+        // Un pegado largo de dígitos sigue acotándose a 8.
+        contexto.Vm.BusquedaTexto = "123456789012";
+        Assert.Equal(8, contexto.Vm.MaximoTextoBusqueda);
+    }
+
+    [Fact]
+    public void Busqueda_ModoNombre_AcogeTextoLibre()
+    {
+        var contexto = CrearViewModel();
+
+        contexto.Vm.BusquedaTexto = "María";
+        Assert.Equal(64, contexto.Vm.MaximoTextoBusqueda);
+
+        contexto.Vm.BusquedaTexto = "Juan Carlos Rodríguez";
+        Assert.Equal(64, contexto.Vm.MaximoTextoBusqueda);
+    }
+
+    [Fact]
     public async Task NuevoPaciente_ConDialogo_ActualizaPacienteYEstado()
     {
         var contexto = CrearViewModel();

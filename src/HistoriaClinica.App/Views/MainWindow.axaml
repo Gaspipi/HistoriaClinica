@@ -161,6 +161,7 @@
           <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
             <TextBox x:Name="BuscadorBox"
                      Text="{Binding BusquedaTexto, Mode=TwoWay}"
+                     MaxLength="{Binding MaximoTextoBusqueda}"
                      PlaceholderText="DNI (8 dígitos) o nombre del paciente"
                      automation:AutomationProperties.Name="Buscar paciente por DNI o nombre" />
             <Button Grid.Column="1"

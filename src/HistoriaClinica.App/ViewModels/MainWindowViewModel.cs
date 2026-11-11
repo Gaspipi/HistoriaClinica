@@ -14,6 +14,8 @@ namespace HistoriaClinica.App.ViewModels;
 public partial class MainWindowViewModel : ObservableObject
 {
     private const int DebounceBusquedaMs = 250;
+    // Tope para búsqueda por nombre/apellido; el DNI queda acotado a 8 dígitos.
+    private const int MaximoNombreBusqueda = 64;
 
     private readonly PacienteService _pacienteService;
     private readonly FichaService _fichaService;
@@ -61,6 +63,9 @@ public partial class MainWindowViewModel : ObservableObject
     public RangeObservableCollection<Paciente> ResultadosBusqueda { get; } = new();
 
     public bool TieneResultados => ResultadosBusqueda.Count > 0;
+
+    [ObservableProperty]
+    private int _maximoTextoBusqueda = MaximoNombreBusqueda;
 
     public RangeObservableCollection<FichaDiaria> Fichas { get; } = new();
 
@@ -224,6 +229,13 @@ public partial class MainWindowViewModel : ObservableObject
     {
         // El setter no puede ser async: se cancela la búsqueda pendiente y se
         // lanza la nueva con debounce; los errores se manejan adentro.
+
+        // En modo DNI (solo dígitos) el campo se limita a 8; en modo nombre se
+        // admite texto libre hasta un tope generoso.
+        _maximoTextoBusqueda = EsSoloDigitos(value ?? string.Empty)
+            ? DniValidator.Length
+            : MaximoNombreBusqueda;
+
         CancelarBusquedaPendiente();
 
         // En modo DNI (el texto anterior eran solo dígitos) se descartan las
