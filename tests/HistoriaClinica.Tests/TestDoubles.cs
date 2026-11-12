@@ -365,9 +365,13 @@ internal sealed class FakePdfExportService : IPdfExportService
 {
     public string? UltimaRuta { get; private set; }
 
+    public IReadOnlyList<FichaDiaria>? FichasSolicitadas { get; private set; }
+
     public int Exportaciones { get; private set; }
 
     public byte[] GenerarPdf(Paciente paciente, FichaDiaria? ficha) => Array.Empty<byte>();
+
+    public byte[] GenerarHistoriaClinica(Paciente paciente, IReadOnlyList<FichaDiaria> fichas) => Array.Empty<byte>();
 
     public Task<byte[]> GenerarPdfAsync(Paciente paciente, FichaDiaria? ficha, CancellationToken cancellationToken = default) =>
         Task.FromResult(Array.Empty<byte>());
@@ -376,6 +380,18 @@ internal sealed class FakePdfExportService : IPdfExportService
     {
         Exportaciones++;
         UltimaRuta = rutaArchivo;
+        return Task.CompletedTask;
+    }
+
+    public Task ExportarHistoriaClinicaAsync(
+        Paciente paciente,
+        IReadOnlyList<FichaDiaria> fichas,
+        string rutaArchivo,
+        CancellationToken cancellationToken = default)
+    {
+        Exportaciones++;
+        UltimaRuta = rutaArchivo;
+        FichasSolicitadas = fichas;
         return Task.CompletedTask;
     }
 

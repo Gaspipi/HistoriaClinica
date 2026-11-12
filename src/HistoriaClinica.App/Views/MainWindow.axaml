@@ -537,6 +537,14 @@
                             <TextBlock Text="Exportar" />
                           </StackPanel>
                         </Button>
+                        <Button Classes="secondary small"
+                                Command="{Binding ExportarHistoriaClinicaCommand}"
+                                automation:AutomationProperties.Name="Exportar historia clínica">
+                          <StackPanel Orientation="Horizontal" Spacing="4">
+                            <Path Classes="icon small onSecondary" Data="{x:Static icons:LucideIcons.History}" />
+                            <TextBlock Text="Historia clínica" />
+                          </StackPanel>
+                        </Button>
                       </StackPanel>
                     </Grid>
 

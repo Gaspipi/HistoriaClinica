@@ -267,6 +267,37 @@ public sealed class MainWindowViewModelTests
         Assert.Contains("Esc:", dialogo.Mensaje);
     }
 
+    [Fact]
+    public async Task ExportarHistoriaClinica_AbreDialogoYGuardaEnLaRutaElegida()
+    {
+        var contexto = CrearViewModel();
+        var paciente = CrearPaciente("12345678", "Ana", "Pérez");
+        contexto.Vm.PacienteActual = paciente;
+        contexto.Vm.Fichas.Add(new FichaDiaria { Id = 1, Dni = paciente.Dni, Motivo = "Control" });
+        contexto.Vm.Fichas.Add(new FichaDiaria { Id = 2, Dni = paciente.Dni, Motivo = "Revisión" });
+        contexto.Dialogos.RutaGuardado = "/tmp/HistoriaClinica_12345678.pdf";
+
+        await contexto.Vm.ExportarHistoriaClinicaCommand.ExecuteAsync(null);
+
+        Assert.Equal("/tmp/HistoriaClinica_12345678.pdf", contexto.Dialogos.RutaGuardado);
+        Assert.Equal(1, contexto.PdfExport.Exportaciones);
+        Assert.Equal(2, contexto.PdfExport.FichasSolicitadas?.Count);
+        Assert.Contains("Historia clínica exportada", contexto.Vm.MensajeEstado);
+    }
+
+    [Fact]
+    public void ExportarHistoriaClinica_SinPaciente_NoExporta()
+    {
+        var contexto = CrearViewModel();
+        contexto.Vm.Fichas.Add(new FichaDiaria { Id = 1, Dni = "12345678" });
+
+        contexto.Vm.ExportarHistoriaClinicaCommand.Execute(null);
+
+        Assert.Null(contexto.Dialogos.RutaGuardado);
+        Assert.Equal(0, contexto.PdfExport.Exportaciones);
+        Assert.Null(contexto.Vm.MensajeEstado);
+    }
+
     private static Contexto CrearViewModel()
     {
         var pacientes = new FakePacienteRepository();
@@ -278,6 +309,7 @@ public sealed class MainWindowViewModelTests
         var clipboard = new FakeClipboardService();
         var maintenance = new FakeDataMaintenanceService();
 
+        var pdfExport = new FakePdfExportService();
         var vm = new MainWindowViewModel(
             new PacienteService(pacientes),
             new FichaService(fichas),
@@ -286,10 +318,10 @@ public sealed class MainWindowViewModelTests
             navigator,
             clipboard,
             maintenance,
-            new FakePdfExportService(),
+            pdfExport,
             NullLogger<MainWindowViewModel>.Instance);
 
-        return new Contexto(vm, pacientes, fichas, dialogos, session, navigator, clipboard, maintenance);
+        return new Contexto(vm, pacientes, fichas, dialogos, session, navigator, clipboard, maintenance, pdfExport);
     }
 
     private static Paciente CrearPaciente(string dni, string nombre, string apellido) => new()
@@ -313,5 +345,6 @@ public sealed class MainWindowViewModelTests
         UserSession Sesion,
         FakeAppNavigator Navigator,
         FakeClipboardService Clipboard,
-        FakeDataMaintenanceService Maintenance);
+        FakeDataMaintenanceService Maintenance,
+        FakePdfExportService PdfExport);
 }

@@ -629,6 +629,31 @@ public partial class MainWindowViewModel : ObservableObject
         MensajeEstado = $"Ficha exportada: {Path.GetFileName(ruta)}.";
     }, "Error al exportar la ficha a PDF");
 
+    private bool PuedeExportarHistoriaClinica() => PacienteActual is not null && Fichas.Count > 0 && !IsBusy;
+
+    [RelayCommand(CanExecute = nameof(PuedeExportarHistoriaClinica))]
+    private async Task ExportarHistoriaClinicaAsync()
+    {
+        if (PacienteActual is null || Fichas.Count == 0)
+        {
+            return;
+        }
+
+        var nombreSugerido = $"HistoriaClinica_{PacienteActual.Dni}.pdf";
+        var ruta = await _dialogs.ShowSaveFileDialogAsync(
+            "Exportar historia clínica",
+            nombreSugerido,
+            ".pdf");
+
+        if (string.IsNullOrWhiteSpace(ruta))
+        {
+            return;
+        }
+
+        await _pdfExport.ExportarHistoriaClinicaAsync(PacienteActual, Fichas, ruta);
+        MensajeEstado = $"Historia clínica exportada: {Path.GetFileName(ruta)}.";
+    }
+
     private async Task AbrirNuevoPacienteAsync(string dniInicial)
     {
         var nuevo = new Paciente { Dni = dniInicial };

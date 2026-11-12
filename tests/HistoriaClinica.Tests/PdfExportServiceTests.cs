@@ -81,4 +81,26 @@ public sealed class PdfExportServiceTests : IDisposable
         var header = System.Text.Encoding.ASCII.GetString(bytes, 0, Math.Min(4, bytes.Length));
         Assert.Equal("%PDF", header);
     }
+
+    [Fact]
+    public async Task GenerarHistoriaClinica_GeneraUnSoloArchivoConVariasFichas()
+    {
+        var paciente = new Paciente
+        {
+            Dni = "12345678",
+            Nombre = "Lucía",
+            Apellido = "Gómez",
+        };
+
+        var service = new PdfExportService();
+        var bytes = service.GenerarHistoriaClinica(paciente, new List<FichaDiaria>
+        {
+            new() { Id = 3, Fecha = new DateTime(2026, 1, 10, 9, 0, 0), Motivo = "Control", Enfermedad = "E1" },
+            new() { Id = 7, Fecha = new DateTime(2026, 10, 20, 10, 30, 0), Motivo = "Revisión", Enfermedad = "E2" },
+        });
+
+        Assert.True(bytes.Length > 0);
+        var header = System.Text.Encoding.ASCII.GetString(bytes, 0, Math.Min(4, bytes.Length));
+        Assert.Equal("%PDF", header);
+    }
 }
